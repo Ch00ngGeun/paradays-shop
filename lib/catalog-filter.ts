@@ -109,11 +109,11 @@ export function nextSelectedFilterIds(
     return next;
   }
 
-  if (itemId === "sale") {
-    if (next.has("sale")) {
-      next.delete("sale");
+  if (itemId === "sale" || itemId === "new") {
+    if (next.has(itemId)) {
+      next.delete(itemId);
     } else {
-      next.add("sale");
+      next.add(itemId);
     }
     return next;
   }
@@ -125,6 +125,7 @@ type ResolvedFilters = {
   categories: string[] | null;
   brands: string[] | null;
   saleOnly: boolean;
+  newOnly: boolean;
 };
 
 /** 선택된 메뉴 id → 필터 차원 (null = 해당 차원 제한 없음) */
@@ -181,10 +182,11 @@ export function resolveCatalogFilters(
     categories: hasCategorySelection ? [...categories] : null,
     brands,
     saleOnly: selectedIds.has("sale"),
+    newOnly: selectedIds.has("new"),
   };
 }
 
-/** 상품 목록에 필터 적용 (카테고리·브랜드 각각 OR, 차원 간 AND) */
+/** 상품 목록에 필터 적용 (카테고리·브랜드 각각 OR, 차원 간 AND, SALE·NEW는 추가 조건) */
 export function filterProducts(
   catalog: readonly Product[],
   selectedIds: ReadonlySet<string>,
@@ -193,7 +195,7 @@ export function filterProducts(
     return [...catalog];
   }
 
-  const { categories, brands, saleOnly } = resolveCatalogFilters(selectedIds);
+  const { categories, brands, saleOnly, newOnly } = resolveCatalogFilters(selectedIds);
 
   return catalog.filter((product) => {
     if (categories && !categories.includes(product.category)) {
@@ -208,6 +210,18 @@ export function filterProducts(
       return false;
     }
 
+    if (newOnly && product.featured !== true) {
+      return false;
+    }
+
     return true;
   });
+}
+
+/** 메뉴 항목 하나만 골랐을 때 보일 상품 수 (다른 선택과 무관한 항목별 개수) */
+export function countProductsForFilter(
+  catalog: readonly Product[],
+  itemId: string,
+): number {
+  return filterProducts(catalog, nextSelectedFilterIds(new Set(), itemId)).length;
 }
