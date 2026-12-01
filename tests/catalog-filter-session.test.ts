@@ -164,4 +164,10 @@ describe("catalog filter session", () => {
     expect(storage.getItem).not.toHaveBeenCalled();
     expect(storage.setItem).toHaveBeenCalledTimes(1);
   });
+
+  it("restores the NEW filter id", () => {
+    const storage = createStorage();
+    writeCatalogFilterSession(new Set(["new", "deck"]), storage);
+    expect(readCatalogFilterSession(storage)).toEqual(new Set(["deck", "new"]));
+  });
 });

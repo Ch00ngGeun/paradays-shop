@@ -19,6 +19,7 @@ const ALLOWED_IDS = new Set<string>([
   ...SKATE_FILTER_IDS,
   ...BRAND_FILTER_IDS,
   "sale",
+  "new",
 ]);
 const MAX_SESSION_LENGTH = 4_096;
 
