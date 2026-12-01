@@ -9,6 +9,7 @@ import {
   useState,
   type FocusEvent,
   type KeyboardEvent,
+  type MouseEvent,
 } from "react";
 
 import { useAuth } from "@/contexts/auth-context";
@@ -25,6 +26,7 @@ import { HeaderUtilitySwitch } from "./header-utility";
 import { LogoPlaceholder } from "./logo-placeholder";
 import { SearchModal } from "./search-modal";
 import styles from "./header.module.css";
+import menuStyles from "./header-menu.module.css";
 
 /** 전역 고정 헤더: 언어 전환, 데스크톱/모바일 내비, 오버레이(메뉴·검색)를 한곳에서 관리합니다. */
 export function Header() {
@@ -34,7 +36,7 @@ export function Header() {
 
   const { isAuthenticated, user } = useAuth();
   const { itemCount } = useCart();
-  const { isSelected, toggleFilter } = useCatalogFilter();
+  const { selectedIds, toggleFilter } = useCatalogFilter();
   const { copy, locale, setLocale } = useLocale();
   const { theme, toggleTheme } = useTheme();
   // PC·모바일 공통 Menu 드롭다운 열림 여부 (모바일은 별도 드로어 없이 동일 UI)
@@ -51,6 +53,8 @@ export function Header() {
   const menuClusterRef = useRef<HTMLDivElement | null>(null);
   // Menu → 드롭다운 이동 시 잠깐의 빈 구간에서 닫히지 않도록 지연 타이머
   const menuCloseTimeoutRef = useRef<number | null>(null);
+  // hover로 막 열린 메뉴인지 — 이어진 마우스 클릭이 메뉴를 바로 닫지 않게 함
+  const openedByHoverRef = useRef(false);
   // 아래로 스크롤 시 숨기고, 살짝 올리면 다시 표시 (메뉴·검색 열린 동안·관리자 경로는 고정 노출)
   const isHeaderHidden = useHeaderScroll(isAdminRoute || isMenuOpen || isSearchOpen);
   // 현재 로케일에 맞는 언어 토글 라벨
@@ -152,11 +156,19 @@ export function Header() {
 
   /** Menu 드롭다운을 닫습니다. */
   const closeMenu = () => {
+    openedByHoverRef.current = false;
     setIsMenuOpen(false);
   };
 
-  /** Menu 열림을 토글합니다 (모바일·데스크톱 클릭 공통). */
-  const toggleMenu = () => {
+  /** Menu 열림을 토글합니다. hover로 막 연 뒤의 마우스 클릭은 닫지 않고 열린 상태로 둡니다(키보드 Enter는 detail=0이라 그대로 토글). */
+  const toggleMenu = (event: MouseEvent<HTMLButtonElement>) => {
+    if (openedByHoverRef.current && event.detail > 0) {
+      openedByHoverRef.current = false;
+      setIsMenuOpen(true);
+      return;
+    }
+
+    openedByHoverRef.current = false;
     setIsMenuOpen((isOpen) => !isOpen);
   };
 
@@ -198,6 +210,9 @@ export function Header() {
       menuCloseTimeoutRef.current = null;
     }
 
+    if (!isMenuOpen) {
+      openedByHoverRef.current = true;
+    }
     setIsMenuOpen(true);
   };
 
@@ -224,14 +239,24 @@ export function Header() {
   /** Menu 트리거 + 드롭다운 본문 (PC·모바일 동일 스타일 공유) */
   const menuDropdown = isMenuMounted ? (
     <HeaderMenuDropdown
-      isSelected={isSelected}
+      copy={copy}
       locale={locale}
       isMenuOpen={isMenuOpen}
       setIsMenuMounted={setIsMenuMounted}
       isMenuVisible={isMenuVisible}
+      isNarrowViewport={isNarrowViewport}
       handleMenuSelection={handleMenuSelection}
+      onDone={closeMenu}
     />
   ) : null;
+
+  // 메뉴를 닫아도 필터가 걸려 있음을 알 수 있게 Menu 옆에 선택 개수를 붙입니다.
+  const menuBadge =
+    selectedIds.size > 0 ? (
+      <span aria-hidden="true" className={menuStyles.triggerBadge}>
+        {selectedIds.size}
+      </span>
+    ) : null;
 
   if (isAdminRoute) {
     return null;
@@ -285,6 +310,7 @@ export function Header() {
                 type="button"
               >
                 {copy.menu}
+                {menuBadge}
               </button>
               {!isNarrowViewport ? menuDropdown : null}
             </div>
@@ -330,6 +356,7 @@ export function Header() {
               type="button"
             >
               {copy.menu}
+              {menuBadge}
             </button>
           </div>
           <Link href="/cart" onClick={closeMenu}>
