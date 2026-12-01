@@ -392,9 +392,11 @@
     width: 100%;
   }
 
+  /* 좁은 폭에서 "스케이트보드"가 줄바꿈되지 않게 폭에 맞춰 줄이고 한 줄 유지 */
   .mobileMenuPanel .menuDropdown .groupHeading {
-    font-size: 1.05rem;
+    font-size: min(1.05rem, 4.2vw);
     margin-bottom: 0.35rem;
+    white-space: nowrap;
   }
 
   /* 터치 대상 최소 44px 높이 */
@@ -407,7 +409,7 @@
   .mobileMenuPanel .leafTopButton {
     align-items: center;
     display: inline-flex;
-    font-size: 1.05rem;
+    font-size: min(1.05rem, 4.2vw);
     min-height: 2.75rem;
   }
 

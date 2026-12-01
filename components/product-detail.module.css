@@ -415,19 +415,28 @@
     gap: 0.75rem;
     grid-template-columns: minmax(0, 1fr);
     padding: 3.75rem 0.5rem 1rem;
+    --chart-image-height: clamp(10rem, 32dvh, 18rem);
   }
 
   .sizeChartImage {
-    height: clamp(10rem, 32dvh, 18rem);
+    height: var(--chart-image-height);
     min-height: 0;
   }
 
+  /* 사진 아래 남은 높이에 도면을 맞춰 스크롤 없이 보이게 함. 글자가 가독 하한(16px) 아래로 작아지지 않게 24rem까지만 줄임 */
   .sizeChartDiagram svg {
-    max-height: none;
+    max-height: max(calc(100dvh - var(--chart-image-height) - 5.5rem), 24rem);
   }
 
   /* 좁은 화면 — 화살표 숨기고 드래그/스와이프로만 넘김 */
   .galleryArrow {
     display: none;
+  }
+}
+
+/* 키 작은 휴대폰(예: 375×667) — 사진을 줄여 도면 자리를 늘려, 글자 하한을 지키면서도 스크롤 없이 보이게 함 */
+@media (max-width: 767px) and (max-height: 700px) {
+  .sizeChartOverlay {
+    --chart-image-height: clamp(8rem, 26dvh, 18rem);
   }
 }
