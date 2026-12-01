@@ -86,9 +86,9 @@ test.describe("mobile", () => {
       .evaluateAll((items) =>
         items.map((item) => {
           const rect = item.getBoundingClientRect();
-          const before = getComputedStyle(item, "::before");
+          const hitArea = getComputedStyle(item, "::after");
           const extra =
-            before.content !== "none" ? Math.max(0, -parseFloat(before.top) * 2) : 0;
+            hitArea.content !== "none" ? Math.max(0, -parseFloat(hitArea.top) * 2) : 0;
           return Math.round(rect.height + extra);
         }),
       );
