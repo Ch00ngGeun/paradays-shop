@@ -9,9 +9,15 @@
   vertical-align: super;
 }
 
-/* Menu 트리거 옆 선택 개수 — 메뉴를 닫아도 필터가 걸려 있음을 보여 줌 */
+/* Menu 트리거 옆 선택 개수 — 메뉴를 닫아도 필터가 걸려 있음을 보여 줌.
+   버튼 폭 밖에 띄워, 배지가 생기거나 사라져도 가운데 정렬된 헤더·드롭다운이 밀리지 않음 */
 .triggerBadge {
   align-items: center;
+  left: calc(100% - 0.1em);
+  position: absolute;
+  /* 배지 아래끝을 글자 세로 중앙에 맞춰 위첨자처럼 보이게 함(모바일 전체 높이 버튼에서도 동일) */
+  top: 50%;
+  transform: translateY(-100%);
   background: var(--color-red);
   border-radius: 999px;
   color: var(--color-paper);
@@ -21,10 +27,8 @@
   font-weight: 800;
   height: 1.35em;
   justify-content: center;
-  margin-left: 0.25em;
   min-width: 1.35em;
   padding: 0 0.3em;
-  vertical-align: super;
 }
 
 /* 헤더 안 칩 행 높이만큼 본문을 더 내림 (칩 행은 한 줄 고정) */

@@ -73,6 +73,7 @@
   cursor: pointer;
   font: inherit;
   padding: 0.15rem 0.2rem;
+  position: relative;
   white-space: nowrap;
 }
 
@@ -289,6 +290,11 @@
 
 .leafTopButton:not(:disabled):hover {
   color: var(--color-ink);
+}
+
+/* 전체에 점이 붙어도 첫 칸 너비가 그대로라 의류·스케이트보드·SALE이 밀리지 않음(전체 글자만 이동) */
+.menuAll > .leafTopButton:first-child[aria-pressed="true"] {
+  margin-right: -0.78em;
 }
 
 /* .mobileMenuPanel — 데스크톱에서는 비움 (모바일 미디어쿼리에서만 사용) */
