@@ -1,0 +1,110 @@
+/* 역할: Menu 드롭다운의 항목별 상품 수, 상품 없는 항목 흐림, New 배지 버튼, 좁은 화면 완료 버튼 스타일입니다. 기본 배치는 header.module.css가 맡습니다. */
+
+/* 항목 옆 작은 상품 수 — 글 없이도 "몇 개 있는지"가 보이게 함 */
+.count {
+  font-size: 0.68em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  margin-left: 0.3em;
+  vertical-align: super;
+}
+
+/* Menu 트리거 옆 선택 개수 — 메뉴를 닫아도 필터가 걸려 있음을 보여 줌 */
+.triggerBadge {
+  align-items: center;
+  background: var(--color-red);
+  border-radius: 999px;
+  color: var(--color-paper);
+  display: inline-flex;
+  font-size: 0.62em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  height: 1.35em;
+  justify-content: center;
+  margin-left: 0.25em;
+  min-width: 1.35em;
+  padding: 0 0.3em;
+  vertical-align: super;
+}
+
+/* 열린(빨간) Menu 위에서는 배지를 반전해 묻히지 않게 함 */
+[aria-expanded="true"] > .triggerBadge,
+:hover > .triggerBadge {
+  background: var(--color-paper);
+  color: var(--color-red);
+}
+
+/* 상품이 없는 항목 — 흐리게 하고 눌러도 반응하지 않음 */
+.dropdown button:disabled {
+  cursor: default;
+  opacity: 0.32;
+}
+
+/* New — 상품 카드의 New 배지와 같은 모양 (다크에서는 배경과 묻히지 않게 반전) */
+.dropdown.dropdown .newButton {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  margin-top: 0.55rem;
+  padding: 0.35rem 0.45rem;
+}
+
+.dropdown.dropdown .newButton[aria-pressed="true"],
+.dropdown.dropdown .newButton:not(:disabled):hover {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+/* 완료 버튼 — 좁은 화면에서만 렌더, 메뉴 맨 아래에 붙어 결과 수를 보여 줌 */
+.dropdown.dropdown .doneButton {
+  align-items: center;
+  background: var(--color-ink);
+  border: 0;
+  bottom: 0;
+  color: var(--color-paper);
+  cursor: pointer;
+  display: flex;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  gap: 0.45rem;
+  grid-column: 1 / -1;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem;
+  position: sticky;
+  width: 100%;
+}
+
+.dropdown.dropdown.dropdown .doneButton:hover,
+.dropdown.dropdown.dropdown .doneButton:active {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.doneCheck {
+  font-size: 1.25rem;
+}
+
+/* 터치 화면에서는 탭 뒤 hover가 남아 New 배지가 사라져 보이지 않게 고정 */
+@media (max-width: 767px) {
+  /* 배지는 작게 두고 보이지 않는 여백으로 터치 영역만 44px 이상 확보 */
+  .dropdown.dropdown.dropdown .newButton {
+    min-height: 0;
+    position: relative;
+  }
+
+  .dropdown .newButton::before {
+    content: "";
+    inset: -0.6rem -0.4rem;
+    position: absolute;
+  }
+
+  .dropdown.dropdown.dropdown .newButton:not([aria-pressed="true"]):hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
