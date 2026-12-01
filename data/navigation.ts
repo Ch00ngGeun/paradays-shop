@@ -1,5 +1,5 @@
 // 역할: 현지화된 샵 메뉴 라벨과 서브메뉴 관계를 한곳에 모읍니다.
-import type { NavigationGroup, NavigationItem } from "@/types/store";
+import type { Locale, NavigationGroup, NavigationItem } from "@/types/store";
 
 /** 데스크톱 드롭다운·모바일 동일 스타일 메뉴에 쓰는 그룹형 상위 메뉴 */
 export const menuGroups: NavigationGroup[] = [
@@ -69,3 +69,36 @@ export const menuRootAll: NavigationItem = {
 export const menuLeafTops: NavigationItem[] = [
   { id: "sale", label: { en: "SALE", ko: "SALE" } },
 ];
+
+/** All 아래에 두는 신상품(featured) 필터 — 상품 카드의 New 배지와 같은 기준 */
+export const menuNewItem: NavigationItem = {
+  id: "new",
+  label: { en: "New", ko: "New" },
+};
+
+/**
+ * 선택 칩처럼 메뉴 밖에서 필터 하나만 보여 줄 때의 이름.
+ * 그룹 전체는 그룹 이름으로, 겹치는 Acc는 그룹 이름을 붙여 구분합니다.
+ */
+export function getFilterLabel(itemId: string, locale: Locale): string | null {
+  for (const item of [menuRootAll, menuNewItem, ...menuLeafTops]) {
+    if (item.id === itemId) {
+      return item.label[locale];
+    }
+  }
+
+  for (const group of menuGroups) {
+    const index = group.items.findIndex((item) => item.id === itemId);
+
+    if (index === 0) {
+      return group.label[locale];
+    }
+
+    if (index > 0) {
+      const label = group.items[index].label[locale];
+      return itemId.endsWith("-acc") ? `${group.label[locale]} ${label}` : label;
+    }
+  }
+
+  return null;
+}
