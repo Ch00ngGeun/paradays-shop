@@ -58,6 +58,17 @@
   font-weight: 400;
 }
 
+/* 모바일 — 숫자를 조금 줄임. 360px 미만은 화면 글자가 16px 아래로 내려가지 않게 기존 크기 유지 */
+@media (min-width: 360px) and (max-width: 767px) {
+  .readable .label {
+    font-size: 29px;
+  }
+
+  .readable .sub {
+    font-size: 22px;
+  }
+}
+
 :global(:root[data-theme="dark"]) .sub {
   fill: #8a8a8a;
 }

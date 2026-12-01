@@ -422,8 +422,9 @@
     min-height: 0;
   }
 
+  /* 사진 아래 남은 높이에 도면을 맞춰 스크롤 없이 보이게 함. 아주 낮은 화면은 글자가 너무 작아지지 않게 24rem까지만 줄임 */
   .sizeChartDiagram svg {
-    max-height: none;
+    max-height: max(calc(100dvh - clamp(10rem, 32dvh, 18rem) - 5.5rem), 24rem);
   }
 
   /* 좁은 화면 — 화살표 숨기고 드래그/스와이프로만 넘김 */
