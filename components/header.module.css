@@ -3,7 +3,8 @@
 /* .header — 뷰포트 상단에 고정되는 스토어 마스트헤드 */
 .header {
   background: var(--color-paper);
-  height: 4.75rem;
+  /* 고정 높이 대신 최소 높이 — 칩 행이 붙으면 헤더와 함께 숨겨짐 */
+  min-height: 4.75rem;
   inset: 0 0 auto;
   overflow: visible;
   position: fixed;
@@ -306,7 +307,7 @@
   /* 상단 Sign·언어 행 아래로 로고를 내려 겹침을 피함 */
   .header {
     box-sizing: border-box;
-    height: 6.5rem;
+    min-height: 6.5rem;
     padding-top: 1.2rem;
   }
 

@@ -1,4 +1,4 @@
-// 역할: 홈 그리드 위에 지금 걸린 메뉴 필터를 칩으로 보여 주고, 칩 하나 또는 전체를 바로 해제하게 합니다.
+// 역할: 홈 헤더 nav 바로 아래에 지금 걸린 메뉴 필터를 칩으로 보여 주고, 칩 하나 또는 전체를 바로 해제하게 합니다.
 "use client";
 
 import { useCatalogFilter } from "@/contexts/catalog-filter-context";
