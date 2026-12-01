@@ -76,15 +76,18 @@
   white-space: nowrap;
 }
 
-/* hover — 내비와 동일: 빨간 배경 + 흰 글자 */
+/* hover — 내비: 빨간 배경 + 흰 글자 */
 .desktopLeft > a:hover,
 .desktopRight > a:hover,
-.desktopRight > button:hover,
-.menuTrigger:hover,
-/* 하위 메뉴로 커서를 옮겨도 Menu 호버 유지 */
-.menuTriggerActive {
+.desktopRight > button:hover {
   background: var(--color-red);
   color: var(--color-paper);
+}
+
+/* Menu는 hover만으로 열리므로 열림·hover 모두 상자 없이 검정 글자로만 표시 */
+.menuTrigger:hover,
+.menuTriggerActive {
+  color: var(--color-ink);
 }
 
 /* .menuCluster — 트리거+드롭다운을 묶는 상대 위치 컨테이너 */
@@ -240,24 +243,26 @@
   text-align: left;
 }
 
-/* 하위 호버 — 배경·글자색만 변경 (굵기 유지) */
+/* 하위 호버 — 상자 없이 검정 글자 (굵기 유지) */
 .menuDropdown button:not(.leafTopButton):not(:disabled):hover {
-  background: var(--color-red);
-  color: var(--color-paper);
-  font-weight: 400;
+  color: var(--color-ink);
 }
 
-/* 하위 선택(해당 필터/페이지) — 빨간 배경 + 흰·굵은 글자 */
-.menuDropdown button:not(.leafTopButton)[aria-pressed="true"] {
-  background: var(--color-red);
-  color: var(--color-paper);
-  font-weight: 700;
+/* 선택(해당 필터) — 상자 없이 검정 굵은 글자 + 앞의 작은 빨간 점 */
+.menuDropdown button[aria-pressed="true"] {
+  color: var(--color-ink);
+  font-weight: 800;
 }
 
-.menuDropdown button:not(.leafTopButton)[aria-pressed="true"]:hover {
+.menuDropdown button[aria-pressed="true"]::before {
   background: var(--color-red);
-  color: var(--color-paper);
-  font-weight: 700;
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 0.38em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  width: 0.38em;
 }
 
 /* .leafTopSection / .leafTopButton — SALE 등 상위 라벨이지만 하위 없는 항목 */
@@ -282,14 +287,8 @@
   text-align: left;
 }
 
-.leafTopButton:not(:disabled):hover,
-.leafTopButton[aria-pressed="true"] {
-  background: var(--color-red);
-  color: var(--color-paper);
-}
-
-.leafTopButton[aria-pressed="true"] {
-  font-weight: 800;
+.leafTopButton:not(:disabled):hover {
+  color: var(--color-ink);
 }
 
 /* .mobileMenuPanel — 데스크톱에서는 비움 (모바일 미디어쿼리에서만 사용) */
@@ -424,21 +423,14 @@
     color: var(--color-muted);
   }
 
-  .mobileMenuPanel .menuDropdown button:not(.leafTopButton)[aria-pressed="true"],
-  .mobileMenuPanel .menuDropdown button:not(.leafTopButton)[aria-pressed="true"]:hover {
-    background: var(--color-red);
-    color: var(--color-paper);
-  }
-
   .mobileMenuPanel .leafTopButton:hover {
     background: transparent;
     color: var(--color-muted);
   }
 
-  .mobileMenuPanel .leafTopButton[aria-pressed="true"],
-  .mobileMenuPanel .leafTopButton[aria-pressed="true"]:hover {
-    background: var(--color-red);
-    color: var(--color-paper);
+  .mobileMenuPanel .menuDropdown button[aria-pressed="true"],
+  .mobileMenuPanel .menuDropdown button[aria-pressed="true"]:hover {
+    color: var(--color-ink);
   }
 
   /* .mobileNavKorean — 상단 내비는 KO/EN 공통 영어 라벨이라 크기 보정 불필요 */
@@ -460,10 +452,9 @@
     white-space: nowrap;
   }
 
-  /* 열린 Menu — PC와 같이 빨간 배경 유지 */
+  /* 열린 Menu — PC와 같이 상자 없이 검정 글자 */
   .mobileNav .menuTriggerActive {
-    background: var(--color-red);
-    color: var(--color-paper);
+    color: var(--color-ink);
   }
 
   .mobileNav a:active,

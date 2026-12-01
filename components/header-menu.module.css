@@ -27,13 +27,6 @@
   vertical-align: super;
 }
 
-/* 열린(빨간) Menu 위에서는 배지를 반전해 묻히지 않게 함 */
-[aria-expanded="true"] > .triggerBadge,
-:hover > .triggerBadge {
-  background: var(--color-paper);
-  color: var(--color-red);
-}
-
 /* 헤더 안 칩 행 높이만큼 본문을 더 내림 (칩 행은 한 줄 고정) */
 .chipsSpacer {
   height: 1rem;
@@ -53,6 +46,7 @@
 
 /* New — 상품 카드의 New 배지와 같은 모양 (다크에서는 배경과 묻히지 않게 반전) */
 .dropdown.dropdown .newButton {
+  position: relative;
   background: var(--color-ink);
   color: var(--color-paper);
   font-size: 0.95rem;
@@ -62,10 +56,19 @@
   padding: 0.35rem 0.45rem;
 }
 
+/* New는 배지 모양을 유지하고, 선택 점만 배지 왼쪽 바깥에 둠 */
 .dropdown.dropdown .newButton[aria-pressed="true"],
 .dropdown.dropdown .newButton:not(:disabled):hover {
-  background: var(--color-red);
+  background: var(--color-ink);
   color: var(--color-paper);
+}
+
+.dropdown.dropdown .newButton[aria-pressed="true"]::before {
+  left: -0.75em;
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 /* 완료 버튼 — 좁은 화면에서만 렌더, 메뉴 맨 아래에 붙어 결과 수를 보여 줌 */
@@ -108,7 +111,7 @@
     position: relative;
   }
 
-  .dropdown .newButton::before {
+  .dropdown .newButton::after {
     content: "";
     inset: -0.6rem -0.4rem;
     position: absolute;
