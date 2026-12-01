@@ -25,6 +25,7 @@ import {
 import { listPublishedCatalogProducts } from "@/lib/commerce/public-catalog-api-client";
 import type { Product } from "@/types/store";
 
+import { CatalogActiveFilters } from "./catalog-active-filters";
 import styles from "./product-grid.module.css";
 
 /** 공개 카탈로그 API가 이 시간 안에 응답하지 않으면 정적 목록을 먼저 보여 줍니다. */
@@ -39,7 +40,7 @@ const currencyFormatter = new Intl.NumberFormat("ko-KR", {
 
 /** 메뉴 필터가 적용된 카탈로그 그리드. */
 export function ProductGrid() {
-  const { selectedIds } = useCatalogFilter();
+  const { selectedIds, setCatalogProducts } = useCatalogFilter();
   const { copy, locale } = useLocale();
   // undefined = 아직 목록을 확정하지 못함. 서버·하이드레이션 첫 렌더는 항상 undefined라 마크업이 어긋나지 않습니다.
   const [publishedProducts, setPublishedProducts] = useState<
@@ -100,6 +101,12 @@ export function ProductGrid() {
     () => mergeCatalogProducts(products, publishedProducts ?? null),
     [publishedProducts],
   );
+  // 확정된 카탈로그를 메뉴에 알려 항목별 상품 수를 보여 주게 하고, 홈을 떠나면 거둬 들입니다.
+  useEffect(() => {
+    setCatalogProducts(isCatalogPending ? null : catalogProducts);
+  }, [catalogProducts, isCatalogPending, setCatalogProducts]);
+  useEffect(() => () => setCatalogProducts(null), [setCatalogProducts]);
+
   const publishedProductSlugs = useMemo(
     () => new Set(publishedProducts?.map((product) => product.slug) ?? []),
     [publishedProducts],
@@ -134,90 +141,100 @@ export function ProductGrid() {
   }
 
   if (visibleProducts.length === 0) {
-    return <p className={styles.empty}>{copy.noResults}</p>;
+    return (
+      <>
+        <CatalogActiveFilters />
+        <p className={styles.empty}>{copy.noResults}</p>
+      </>
+    );
   }
 
   const filterRevealKey =
     selectedIds.size === 0 ? "all" : [...selectedIds].sort().join("|");
 
   return (
-    <ul aria-label="PARADAYS products" className={styles.grid} key={filterRevealKey}>
-      {visibleProducts.map((product, index) => {
-        const displayName = getLocalizedProductName(product, locale);
-        const soldOut = isProductSoldOut(product);
+    <>
+      <CatalogActiveFilters />
+      <ul aria-label="PARADAYS products" className={styles.grid} key={filterRevealKey}>
+        {visibleProducts.map((product, index) => {
+          const displayName = getLocalizedProductName(product, locale);
+          const soldOut = isProductSoldOut(product);
 
-        return (
-          <li
-            className={styles.card}
-            key={product.slug}
-            style={
-              {
-                "--reveal-index": Math.min(index, 14),
-              } as CSSProperties
-            }
-          >
-            <Link
-              aria-label={
-                soldOut
-                  ? `${displayName} SOLD OUT 상품상세 보기`
-                  : `${displayName} 상품상세 보기`
-              }
-              className={styles.cardLink}
-              href={
-                publishedProductSlugs.has(product.slug)
-                  ? `/products?slug=${encodeURIComponent(product.slug)}`
-                  : `/products/${product.slug}`
+          return (
+            <li
+              className={styles.card}
+              key={product.slug}
+              style={
+                {
+                  "--reveal-index": Math.min(index, 14),
+                } as CSSProperties
               }
             >
-              <div
-                className={
-                  soldOut ? `${styles.media} ${styles.mediaSoldOut}` : styles.media
-                }
-              >
-                {product.featured ? <span className={styles.newBadge}>New</span> : null}
-                {isExternalImage(product.image) ? (
-                  // 외부 CDN 이미지는 Next image allowlist에 없는 발행 상품도 표시할 수 있도록 브라우저가 직접 읽습니다.
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    alt={displayName}
-                    className={styles.mediaImage}
-                    loading={index === 0 ? "eager" : "lazy"}
-                    referrerPolicy="no-referrer"
-                    src={product.image}
-                  />
-                ) : (
-                  <Image
-                    alt={displayName}
-                    className={styles.mediaImage}
-                    fill
-                    loading={index === 0 ? "eager" : "lazy"}
-                    sizes="(max-width: 767px) 88vw, 30vw"
-                    src={product.image}
-                  />
-                )}
-                {soldOut ? (
-                  <span aria-hidden="true" className={styles.soldOutBadge}>
-                    SOLD OUT
-                  </span>
-                ) : null}
-              </div>
-              <div
-                className={
+              <Link
+                aria-label={
                   soldOut
-                    ? `${styles.details} ${styles.detailsSoldOut}`
-                    : styles.details
+                    ? `${displayName} SOLD OUT 상품상세 보기`
+                    : `${displayName} 상품상세 보기`
+                }
+                className={styles.cardLink}
+                href={
+                  publishedProductSlugs.has(product.slug)
+                    ? `/products?slug=${encodeURIComponent(product.slug)}`
+                    : `/products/${product.slug}`
                 }
               >
-                <h2>{displayName}</h2>
-                <p className={styles.price}>
-                  {currencyFormatter.format(product.price)}
-                </p>
-              </div>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+                <div
+                  className={
+                    soldOut ? `${styles.media} ${styles.mediaSoldOut}` : styles.media
+                  }
+                >
+                  {product.featured ? (
+                    <span className={styles.newBadge}>New</span>
+                  ) : null}
+                  {isExternalImage(product.image) ? (
+                    // 외부 CDN 이미지는 Next image allowlist에 없는 발행 상품도 표시할 수 있도록 브라우저가 직접 읽습니다.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      alt={displayName}
+                      className={styles.mediaImage}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      referrerPolicy="no-referrer"
+                      src={product.image}
+                    />
+                  ) : (
+                    <Image
+                      alt={displayName}
+                      className={styles.mediaImage}
+                      fill
+                      loading={index === 0 ? "eager" : "lazy"}
+                      sizes="(max-width: 767px) 88vw, 30vw"
+                      src={product.image}
+                    />
+                  )}
+                  {soldOut ? (
+                    <span aria-hidden="true" className={styles.soldOutBadge}>
+                      SOLD OUT
+                    </span>
+                  ) : null}
+                </div>
+                <div
+                  className={
+                    soldOut
+                      ? `${styles.details} ${styles.detailsSoldOut}`
+                      : styles.details
+                  }
+                >
+                  <h2>{displayName}</h2>
+                  <p className={styles.price}>
+                    {currencyFormatter.format(product.price)}
+                  </p>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

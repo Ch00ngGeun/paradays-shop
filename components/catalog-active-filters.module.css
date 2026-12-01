@@ -1,0 +1,73 @@
+/* 역할: 홈 그리드 위 선택 필터 칩(라벨 ×)과 전체 해제(↺) 버튼 스타일입니다. 메뉴의 선택 표시(빨강)와 같은 색을 씁니다. */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  list-style: none;
+  margin: 0 0 clamp(2rem, 5vw, 3.5rem);
+  padding: 0;
+}
+
+.chip,
+.clear {
+  align-items: center;
+  border: 2px solid var(--color-red);
+  cursor: pointer;
+  display: inline-flex;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 2.75rem;
+  transition:
+    background var(--ui-fade-duration) ease-out,
+    color var(--ui-fade-duration) ease-out;
+}
+
+/* 칩 — 메뉴에서 고른 항목과 같은 빨강 바탕, × 를 누르면 해제 */
+.chip {
+  background: var(--color-red);
+  color: var(--color-paper);
+  gap: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.chipIcon {
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.chip:hover {
+  background: var(--color-paper);
+  color: var(--color-red);
+}
+
+/* 전체 해제 — 칩과 구분되게 테두리만 있는 정사각 버튼 */
+.clear {
+  background: transparent;
+  color: var(--color-red);
+  font-size: 1.35rem;
+  min-width: 2.75rem;
+  padding: 0;
+}
+
+.clear:hover {
+  background: var(--color-red);
+  color: var(--color-paper);
+}
+
+.chip:focus-visible,
+.clear:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .clear {
+    transition: none;
+  }
+}
