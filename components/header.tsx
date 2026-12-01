@@ -20,6 +20,7 @@ import { useTheme } from "@/contexts/theme-context";
 
 import { useHeaderScroll } from "@/hooks/use-header-scroll";
 
+import { CatalogActiveFilters } from "./catalog-active-filters";
 import { HeaderAccountNav } from "./header-account";
 import { HeaderMenuDropdown } from "./header-menu";
 import { HeaderUtilitySwitch } from "./header-utility";
@@ -33,6 +34,7 @@ export function Header() {
   const pathname = usePathname();
   // 관리자 화면은 스토어 Home·Menu·Cart·Search 마스트헤드가 필요 없음
   const isAdminRoute = pathname === "/admin" || pathname.startsWith("/admin/");
+  const isHomeRoute = pathname === "/";
 
   const { isAuthenticated, user } = useAuth();
   const { itemCount } = useCart();
@@ -377,6 +379,9 @@ export function Header() {
         <div className={styles.mobileMenuPanel}>
           {isNarrowViewport ? menuDropdown : null}
         </div>
+
+        {/* 홈에서만 nav 바로 아래 선택 필터 칩 — 헤더와 함께 스크롤로 숨고 다시 나타남 */}
+        {isHomeRoute ? <CatalogActiveFilters /> : null}
       </header>
 
       {/* 메뉴 스크림: 항상 두고 opacity로 페이드 (상품 호버와 동일 --ui-fade-duration) */}
@@ -394,6 +399,9 @@ export function Header() {
       />
       {/* 고정 헤더 높이만큼 본문 시작점을 확보해 첫 콘텐츠가 가려지지 않게 합니다. */}
       <div aria-hidden="true" className={styles.headerSpacer} />
+      {isHomeRoute && selectedIds.size > 0 ? (
+        <div aria-hidden="true" className={menuStyles.chipsSpacer} />
+      ) : null}
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );

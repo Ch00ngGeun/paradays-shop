@@ -1,4 +1,4 @@
-/* 역할: Menu 드롭다운의 항목별 상품 수, 상품 없는 항목 흐림, New 배지 버튼, 좁은 화면 완료 버튼 스타일입니다. 기본 배치는 header.module.css가 맡습니다. */
+/* 역할: Menu 드롭다운의 항목별 상품 수, 상품 없는 항목 흐림, New 배지 버튼, 좁은 화면 완료 버튼, Menu 선택 개수 배지와 칩 행 여백 스타일입니다. 기본 배치는 header.module.css가 맡습니다. */
 
 /* 항목 옆 작은 상품 수 — 글 없이도 "몇 개 있는지"가 보이게 함 */
 .count {
@@ -32,6 +32,11 @@
 :hover > .triggerBadge {
   background: var(--color-paper);
   color: var(--color-red);
+}
+
+/* 헤더 안 칩 행 높이만큼 본문을 더 내림 (칩 행은 한 줄 고정) */
+.chipsSpacer {
+  height: 2.75rem;
 }
 
 /* 상품이 없는 항목 — 흐리게 하고 눌러도 반응하지 않음 */

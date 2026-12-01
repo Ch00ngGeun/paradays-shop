@@ -25,7 +25,6 @@ import {
 import { listPublishedCatalogProducts } from "@/lib/commerce/public-catalog-api-client";
 import type { Product } from "@/types/store";
 
-import { CatalogActiveFilters } from "./catalog-active-filters";
 import styles from "./product-grid.module.css";
 
 /** 공개 카탈로그 API가 이 시간 안에 응답하지 않으면 정적 목록을 먼저 보여 줍니다. */
@@ -141,12 +140,7 @@ export function ProductGrid() {
   }
 
   if (visibleProducts.length === 0) {
-    return (
-      <>
-        <CatalogActiveFilters />
-        <p className={styles.empty}>{copy.noResults}</p>
-      </>
-    );
+    return <p className={styles.empty}>{copy.noResults}</p>;
   }
 
   const filterRevealKey =
@@ -154,7 +148,6 @@ export function ProductGrid() {
 
   return (
     <>
-      <CatalogActiveFilters />
       <ul aria-label="PARADAYS products" className={styles.grid} key={filterRevealKey}>
         {visibleProducts.map((product, index) => {
           const displayName = getLocalizedProductName(product, locale);
