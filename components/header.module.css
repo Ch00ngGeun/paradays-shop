@@ -3,7 +3,8 @@
 /* .header — 뷰포트 상단에 고정되는 스토어 마스트헤드 */
 .header {
   background: var(--color-paper);
-  height: 4.75rem;
+  /* 고정 높이 대신 최소 높이 — 칩 행이 붙으면 헤더와 함께 숨겨짐 */
+  min-height: 4.75rem;
   inset: 0 0 auto;
   overflow: visible;
   position: fixed;
@@ -72,18 +73,22 @@
   cursor: pointer;
   font: inherit;
   padding: 0.15rem 0.2rem;
+  position: relative;
   white-space: nowrap;
 }
 
-/* hover — 내비와 동일: 빨간 배경 + 흰 글자 */
+/* hover — 내비: 빨간 배경 + 흰 글자 */
 .desktopLeft > a:hover,
 .desktopRight > a:hover,
-.desktopRight > button:hover,
-.menuTrigger:hover,
-/* 하위 메뉴로 커서를 옮겨도 Menu 호버 유지 */
-.menuTriggerActive {
+.desktopRight > button:hover {
   background: var(--color-red);
   color: var(--color-paper);
+}
+
+/* Menu는 hover만으로 열리므로 열림·hover 모두 상자 없이 검정 글자로만 표시 */
+.menuTrigger:hover,
+.menuTriggerActive {
+  color: var(--color-ink);
 }
 
 /* .menuCluster — 트리거+드롭다운을 묶는 상대 위치 컨테이너 */
@@ -239,24 +244,26 @@
   text-align: left;
 }
 
-/* 하위 호버 — 배경·글자색만 변경 (굵기 유지) */
-.menuDropdown button:not(.leafTopButton):hover {
-  background: var(--color-red);
-  color: var(--color-paper);
-  font-weight: 400;
+/* 하위 호버 — 상자 없이 검정 글자 (굵기 유지) */
+.menuDropdown button:not(.leafTopButton):not(:disabled):hover {
+  color: var(--color-ink);
 }
 
-/* 하위 선택(해당 필터/페이지) — 빨간 배경 + 흰·굵은 글자 */
-.menuDropdown button:not(.leafTopButton)[aria-pressed="true"] {
-  background: var(--color-red);
-  color: var(--color-paper);
-  font-weight: 700;
+/* 선택(해당 필터) — 상자 없이 검정 굵은 글자 + 앞의 작은 빨간 점 */
+.menuDropdown button[aria-pressed="true"] {
+  color: var(--color-ink);
+  font-weight: 800;
 }
 
-.menuDropdown button:not(.leafTopButton)[aria-pressed="true"]:hover {
+.menuDropdown button[aria-pressed="true"]::before {
   background: var(--color-red);
-  color: var(--color-paper);
-  font-weight: 700;
+  border-radius: 50%;
+  content: "";
+  display: inline-block;
+  height: 0.38em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  width: 0.38em;
 }
 
 /* .leafTopSection / .leafTopButton — SALE 등 상위 라벨이지만 하위 없는 항목 */
@@ -281,14 +288,13 @@
   text-align: left;
 }
 
-.leafTopButton:hover,
-.leafTopButton[aria-pressed="true"] {
-  background: var(--color-red);
-  color: var(--color-paper);
+.leafTopButton:not(:disabled):hover {
+  color: var(--color-ink);
 }
 
-.leafTopButton[aria-pressed="true"] {
-  font-weight: 800;
+/* 전체에 점이 붙어도 첫 칸 너비가 그대로라 의류·스케이트보드·SALE이 밀리지 않음(전체 글자만 이동) */
+.menuAll > .leafTopButton:first-child[aria-pressed="true"] {
+  margin-right: -0.78em;
 }
 
 /* .mobileMenuPanel — 데스크톱에서는 비움 (모바일 미디어쿼리에서만 사용) */
@@ -306,7 +312,7 @@
   /* 상단 Sign·언어 행 아래로 로고를 내려 겹침을 피함 */
   .header {
     box-sizing: border-box;
-    height: 6.5rem;
+    min-height: 6.5rem;
     padding-top: 1.2rem;
   }
 
@@ -374,9 +380,11 @@
     column-gap: 0.85rem;
     grid-template-columns: auto repeat(3, minmax(0, 1fr));
     left: 0;
-    max-height: none;
+    /* 화면보다 길면 패널 안에서만 스크롤 (완료 버튼은 sticky로 하단 고정) */
+    max-height: calc(100dvh - 7rem);
     min-width: 0;
-    overflow: visible;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.75rem var(--page-gutter) 1.15rem;
     right: 0;
     row-gap: 1.05rem;
@@ -389,13 +397,18 @@
     margin-bottom: 0.35rem;
   }
 
+  /* 터치 대상 최소 44px 높이 */
   .mobileMenuPanel .menuDropdown button:not(.leafTopButton) {
     font-size: 0.92rem;
+    min-height: 2.75rem;
     padding: 0.12rem 0.1rem;
   }
 
   .mobileMenuPanel .leafTopButton {
+    align-items: center;
+    display: inline-flex;
     font-size: 1.05rem;
+    min-height: 2.75rem;
   }
 
   .mobileMenuPanel .brandSection {
@@ -416,21 +429,14 @@
     color: var(--color-muted);
   }
 
-  .mobileMenuPanel .menuDropdown button:not(.leafTopButton)[aria-pressed="true"],
-  .mobileMenuPanel .menuDropdown button:not(.leafTopButton)[aria-pressed="true"]:hover {
-    background: var(--color-red);
-    color: var(--color-paper);
-  }
-
   .mobileMenuPanel .leafTopButton:hover {
     background: transparent;
     color: var(--color-muted);
   }
 
-  .mobileMenuPanel .leafTopButton[aria-pressed="true"],
-  .mobileMenuPanel .leafTopButton[aria-pressed="true"]:hover {
-    background: var(--color-red);
-    color: var(--color-paper);
+  .mobileMenuPanel .menuDropdown button[aria-pressed="true"],
+  .mobileMenuPanel .menuDropdown button[aria-pressed="true"]:hover {
+    color: var(--color-ink);
   }
 
   /* .mobileNavKorean — 상단 내비는 KO/EN 공통 영어 라벨이라 크기 보정 불필요 */
@@ -452,10 +458,9 @@
     white-space: nowrap;
   }
 
-  /* 열린 Menu — PC와 같이 빨간 배경 유지 */
+  /* 열린 Menu — PC와 같이 상자 없이 검정 글자 */
   .mobileNav .menuTriggerActive {
-    background: var(--color-red);
-    color: var(--color-paper);
+    color: var(--color-ink);
   }
 
   .mobileNav a:active,

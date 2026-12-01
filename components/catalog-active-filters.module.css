@@ -1,0 +1,109 @@
+/* 역할: 헤더 nav 바로 아래 선택 필터 칩(회색 라벨 ×)과 전체 해제(↺) 행 스타일입니다. 상자 없이 글자만 두고, 한 줄을 넘으면 가로로 스크롤합니다. */
+
+/* 칩 행 — nav와의 여백을 줄이려고 위로 당기고, 그만큼 헤더 아래 여백(header-menu.module.css .chipsSpacer)도 맞춤 */
+.chips {
+  align-items: center;
+  display: flex;
+  font-size: 0.925rem;
+  gap: 0 0.9em;
+  height: 2rem;
+  line-height: 1;
+  list-style: none;
+  margin: -1rem 0 0;
+  overflow-x: auto;
+  padding: 0 var(--page-gutter, 1rem);
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* 내용이 넘칠 때도 첫 칩이 잘리지 않게 양끝 여백을 자동으로 둠 */
+.chips > li:first-child {
+  margin-left: auto;
+}
+
+.chips > li:last-child {
+  margin-right: auto;
+}
+
+.chips > li {
+  display: flex;
+}
+
+.chip,
+.clear {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: var(--color-muted);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-family: var(--font-display);
+  font-weight: 700;
+  height: 2rem;
+  line-height: 1;
+  padding: 0 0.2em;
+  transition: color var(--ui-fade-duration) ease-out;
+}
+
+.chip {
+  gap: 0.3em;
+}
+
+.chipIcon {
+  display: block;
+  height: 0.75em;
+  width: 0.75em;
+}
+
+.clear {
+  justify-content: center;
+  min-width: 2rem;
+}
+
+/* ↺ 아이콘 — 글자 높이(1em)에 맞춰 칩 글자와 같은 중앙선에 놓임 */
+.clearIcon {
+  display: block;
+  height: 1em;
+  width: 1em;
+}
+
+.chip:hover,
+.clear:hover {
+  color: var(--color-ink);
+}
+
+.chip:focus-visible,
+.clear:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 모바일 — 글자를 데스크톱보다 작게(12px), 터치 높이는 최소 기준(24px) 유지 */
+@media (max-width: 767px) {
+  .chips {
+    font-size: 0.75rem;
+    height: 1.5rem;
+    margin-top: -0.25rem;
+  }
+
+  .chip,
+  .clear {
+    height: 1.5rem;
+  }
+
+  .clear {
+    min-width: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip,
+  .clear {
+    transition: none;
+  }
+}

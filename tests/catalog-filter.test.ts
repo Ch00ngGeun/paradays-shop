@@ -2,7 +2,11 @@
 import { describe, expect, it } from "vitest";
 
 import { products } from "@/data/products";
-import { filterProducts, nextSelectedFilterIds } from "@/lib/catalog-filter";
+import {
+  countProductsForFilter,
+  filterProducts,
+  nextSelectedFilterIds,
+} from "@/lib/catalog-filter";
 
 describe("catalog-filter", () => {
   it("ORs categories across Clothes/Skate and ANDs with Brand", () => {
@@ -35,5 +39,31 @@ describe("catalog-filter", () => {
     const withTop = nextSelectedFilterIds(withAll, "top");
     expect(withTop.has("clothes-all")).toBe(false);
     expect(withTop.has("top")).toBe(true);
+  });
+
+  it("shows only featured products for NEW and ANDs it with other dimensions", () => {
+    const newOnly = filterProducts(products, new Set(["new"]));
+    expect(newOnly.map((product) => product.id).sort()).toEqual([
+      "odwyer-deck-8-5",
+      "odwyer-sync-deck",
+    ]);
+    expect(filterProducts(products, new Set(["new", "top"]))).toEqual([]);
+  });
+
+  it("toggles NEW independently of other groups", () => {
+    const withNew = nextSelectedFilterIds(new Set(["deck"]), "new");
+    expect([...withNew].sort()).toEqual(["deck", "new"]);
+    expect([...nextSelectedFilterIds(withNew, "new")]).toEqual(["deck"]);
+  });
+
+  it("counts products per menu item on its own", () => {
+    expect(countProductsForFilter(products, "deck")).toBe(4);
+    expect(countProductsForFilter(products, "skateboard-all")).toBe(5);
+    expect(countProductsForFilter(products, "bottoms")).toBe(0);
+    expect(countProductsForFilter(products, "brand-butter")).toBe(2);
+    expect(countProductsForFilter(products, "new")).toBe(2);
+    expect(countProductsForFilter(products, "sale")).toBe(1);
+    expect(countProductsForFilter(products, "all")).toBe(products.length);
+    expect(countProductsForFilter(products, "brand-all")).toBe(products.length);
   });
 });

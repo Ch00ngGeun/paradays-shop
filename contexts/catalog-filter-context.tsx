@@ -17,12 +17,16 @@ import {
   readCatalogFilterSession,
   writeCatalogFilterSession,
 } from "@/lib/catalog-filter-session";
+import type { Product } from "@/types/store";
 
 type CatalogFilterContextValue = {
   selectedIds: ReadonlySet<string>;
   isSelected: (itemId: string) => boolean;
   toggleFilter: (itemId: string) => void;
   clearFilters: () => void;
+  /** 홈 그리드가 확정한 카탈로그. 그리드가 없는 화면에서는 null이라 메뉴가 상품 수를 숨깁니다. */
+  catalogProducts: readonly Product[] | null;
+  setCatalogProducts: (products: readonly Product[] | null) => void;
 };
 
 const CatalogFilterContext = createContext<CatalogFilterContextValue | null>(null);
@@ -32,6 +36,9 @@ export function CatalogFilterProvider({ children }: { children: ReactNode }) {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
   const selectedIdsRef = useRef<Set<string>>(new Set());
   const initializedRef = useRef(false);
+  const [catalogProducts, setCatalogProducts] = useState<readonly Product[] | null>(
+    null,
+  );
 
   const getCurrentIds = useCallback(() => {
     if (!initializedRef.current) {
@@ -73,8 +80,10 @@ export function CatalogFilterProvider({ children }: { children: ReactNode }) {
         itemId === "all" ? selectedIds.size === 0 : selectedIds.has(itemId),
       toggleFilter,
       clearFilters,
+      catalogProducts,
+      setCatalogProducts,
     }),
-    [selectedIds, toggleFilter, clearFilters],
+    [selectedIds, toggleFilter, clearFilters, catalogProducts],
   );
 
   return (
