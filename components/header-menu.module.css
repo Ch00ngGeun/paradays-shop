@@ -36,7 +36,13 @@
 
 /* 헤더 안 칩 행 높이만큼 본문을 더 내림 (칩 행은 한 줄 고정) */
 .chipsSpacer {
-  height: 2.75rem;
+  height: 1rem;
+}
+
+@media (max-width: 767px) {
+  .chipsSpacer {
+    height: 1.125rem;
+  }
 }
 
 /* 상품이 없는 항목 — 흐리게 하고 눌러도 반응하지 않음 */

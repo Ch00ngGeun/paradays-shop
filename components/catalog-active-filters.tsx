@@ -37,9 +37,18 @@ export function CatalogActiveFilters() {
               type="button"
             >
               <span aria-hidden="true">{label}</span>
-              <span aria-hidden="true" className={styles.chipIcon}>
-                ×
-              </span>
+              {/* × 문자도 글꼴 기준선 차이로 처지므로 SVG로 그려 라벨과 중앙을 맞춤 */}
+              <svg
+                aria-hidden="true"
+                className={styles.chipIcon}
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="2.6"
+                viewBox="0 0 24 24"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
             </button>
           </li>
         );
@@ -52,7 +61,20 @@ export function CatalogActiveFilters() {
             onClick={clearFilters}
             type="button"
           >
-            <span aria-hidden="true">↺</span>
+            {/* 글꼴마다 기준선이 다른 ↺ 문자 대신 SVG로 그려 칩 글자와 세로 중앙을 맞춤 */}
+            <svg
+              aria-hidden="true"
+              className={styles.clearIcon}
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2.4"
+              viewBox="0 0 24 24"
+            >
+              <path d="M3 12a9 9 0 1 0 3-6.7" />
+              <path d="M3 4v5h5" />
+            </svg>
           </button>
         </li>
       ) : null}
