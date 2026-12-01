@@ -1,4 +1,4 @@
-// 역할: 홈 Menu 필터의 New·항목별 상품 수·빈 항목 비활성·선택 칩 해제·모바일 완료 버튼·hover 후 클릭 유지를 검증합니다.
+// 역할: 홈 Menu 필터의 New·항목별 상품 수·빈 항목 비활성·헤더에 붙은 선택 칩 해제·모바일 완료 버튼·hover 후 클릭 유지를 검증합니다.
 import { expect, test, type Page } from "@playwright/test";
 
 const dropdown = (page: Page) => page.locator("#store-menu-dropdown");
@@ -41,7 +41,10 @@ test("New shows only featured products and chips clear filters", async ({ page }
   await page.getByRole("button", { name: "Menu", exact: true }).press("Escape");
 
   await expect(productList(page).getByRole("listitem")).toHaveCount(2);
-  const chips = page.getByRole("list", { name: "Selected filters" });
+  // 칩 행은 헤더(nav 바로 아래)에 붙어 헤더와 함께 숨고 나타남
+  const chips = page
+    .getByRole("banner")
+    .getByRole("list", { name: "Selected filters" });
   await expect(chips.getByRole("button")).toHaveText(["New×", "Deck×", "↺"]);
 
   await chips.getByRole("button", { name: "Remove New filter" }).click();
