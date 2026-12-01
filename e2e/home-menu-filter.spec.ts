@@ -45,7 +45,7 @@ test("New shows only featured products and chips clear filters", async ({ page }
   const chips = page
     .getByRole("banner")
     .getByRole("list", { name: "Selected filters" });
-  await expect(chips.getByRole("button")).toHaveText(["New×", "Deck×", "↺"]);
+  await expect(chips.getByRole("button")).toHaveText(["New", "Deck", ""]);
 
   await chips.getByRole("button", { name: "Remove New filter" }).click();
   await expect(productList(page).getByRole("listitem")).toHaveCount(4);
