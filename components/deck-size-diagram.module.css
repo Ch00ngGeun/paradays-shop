@@ -27,6 +27,17 @@
   font-weight: 400;
 }
 
+/* 데스크톱(768px 이상) — 숫자를 조금 줄임. 모바일은 도면 높이 맞춤으로 이미 작아져 그대로 둠 */
+@media (min-width: 768px) {
+  .label {
+    font-size: 22px;
+  }
+
+  .cm {
+    font-size: 17px;
+  }
+}
+
 :global(:root[data-theme="dark"]) .cm {
   fill: #8a8a8a;
 }
