@@ -33,6 +33,8 @@ test("New shows only featured products and chips clear filters", async ({ page }
   await expect(
     dropdown(page).getByRole("button", { name: "New", exact: true }),
   ).toBeEnabled();
+  // 맨 앞 전체(All)도 다른 항목처럼 상품 수(전체 카탈로그 8개)를 보여 줌
+  await expect(dropdown(page).locator("[data-menu-item]").first()).toHaveText("All8");
 
   await dropdown(page).getByRole("button", { name: "New", exact: true }).press("Enter");
   await dropdown(page)

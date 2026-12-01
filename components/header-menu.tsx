@@ -40,6 +40,7 @@ export function HeaderMenuDropdown({
     }
 
     const ids = [
+      menuRootAll.id,
       menuNewItem.id,
       ...menuLeafTops.map((item) => item.id),
       ...menuGroups.flatMap((group) => group.items.map((item) => item.id)),
@@ -102,15 +103,7 @@ export function HeaderMenuDropdown({
     >
       {/* 상단: All·New | Clothes | SkateBoard | SALE */}
       <section className={`${styles.leafTopSection} ${styles.menuAll}`}>
-        <button
-          aria-pressed={isSelected(menuRootAll.id)}
-          className={styles.leafTopButton}
-          data-menu-item
-          onClick={() => handleMenuSelection(menuRootAll.id)}
-          type="button"
-        >
-          {menuRootAll.label[locale]}
-        </button>
+        {renderItem(menuRootAll, styles.leafTopButton)}
         {renderItem(menuNewItem, `${styles.leafTopButton} ${menuStyles.newButton}`)}
       </section>
 
