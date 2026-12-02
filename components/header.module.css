@@ -378,7 +378,8 @@
   .mobileMenuPanel .menuDropdown {
     background: var(--color-paper);
     column-gap: 0.85rem;
-    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    /* 스케이트보드 칸은 제목 한 줄 폭보다 좁아지지 않게 하고(min-content), 남는 폭은 세 칸이 나눔 */
+    grid-template-columns: auto minmax(0, 1fr) minmax(min-content, 1fr) minmax(0, 1fr);
     left: 0;
     /* 화면보다 길면 패널 안에서만 스크롤 (완료 버튼은 sticky로 하단 고정) */
     max-height: calc(100dvh - 7rem);
@@ -392,11 +393,15 @@
     width: 100%;
   }
 
-  /* 좁은 폭에서 "스케이트보드"가 줄바꿈되지 않게 폭에 맞춰 줄이고 한 줄 유지 */
+  /* 좁은 폭에서 "스케이트보드"가 줄바꿈되지 않게 폭에 맞춰 줄이고 한 줄 유지
+     (자간·좌우 여백을 줄여 스케이트보드 칸이 옆 칸 폭을 덜 가져가게 함) */
   .mobileMenuPanel .menuDropdown .groupHeading {
-    font-size: min(1.05rem, 4.2vw);
+    font-size: min(1.05rem, 4vw);
+    letter-spacing: 0;
     margin-bottom: 0.35rem;
+    padding-inline: 0.1rem;
     white-space: nowrap;
+    word-break: keep-all;
   }
 
   /* 터치 대상 최소 44px 높이 */
@@ -409,7 +414,7 @@
   .mobileMenuPanel .leafTopButton {
     align-items: center;
     display: inline-flex;
-    font-size: min(1.05rem, 4.2vw);
+    font-size: min(1.05rem, 4vw);
     min-height: 2.75rem;
   }
 
