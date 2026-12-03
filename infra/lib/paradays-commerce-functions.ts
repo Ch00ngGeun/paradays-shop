@@ -53,7 +53,7 @@ export function createCommerceFunction(
     functionName,
     entry: join(stackDirectory, "..", "lambda", options.entryFileName),
     handler: "handler",
-    runtime: lambda.Runtime.NODEJS_22_X,
+    runtime: lambda.Runtime.NODEJS_24_X,
     architecture: lambda.Architecture.ARM_64,
     timeout: Duration.seconds(options.timeoutSeconds ?? 15),
     memorySize: 256,
@@ -64,7 +64,7 @@ export function createCommerceFunction(
     bundling: {
       minify: false,
       sourceMap: true,
-      target: "node22",
+      target: "node24",
     },
   });
 }

@@ -431,3 +431,12 @@ test("refund routes keep the deployed logical IDs and share the POST integration
     template.findResources("AWS::Lambda::Permission").H012AdminOrderGetPermission,
   );
 });
+
+test("상거래 Lambda 15개는 모두 지원 중인 Node.js 24 runtime으로 합성됩니다", () => {
+  const template = synthesize({ privateService: false });
+  const runtimes = Object.entries(template.findResources("AWS::Lambda::Function"))
+    .filter(([id]) => !id.startsWith("CustomS3AutoDeleteObjects"))
+    .map(([id, fn]) => [id, fn.Properties.Runtime] as const);
+  assert.equal(runtimes.length, 15);
+  for (const [id, runtime] of runtimes) assert.equal(runtime, "nodejs24.x", id);
+});
